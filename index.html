@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body class="bg-warning">
+    <div class="container-fluid">
+<div class="row p-5">
+<div class="col-sm-3 mx-auto shadow p-5 bg-white rounded-4"> 
+    <img src="music.png" class="w-100">
+    <audio src="a.mp3.mp3" id="song"></audio>
+    <div class="row text-center py-3">
+<div class="col-sm-4"><i class="fa-solid fa-backward" onclick="ne()"></i></div>
+<div class="col-sm-4"><i class="fa-solid fa-play fa-2xl"onclick="playpause()" id="songbtn"></i></div>
+<div class="col-sm-4"><i class="fa-solid fa-forward" onclick="ne()"></i></div>
+
+
+    </div>
+
+
+</div>
+
+</div>
+ 
+    </div>
+
+    <script>
+var song=document.getElementById("song");
+var songbtn=document.getElementById("songbtn");
+var songs=["b.mp3.mp3","c.mp3","a.mp3.mp3"];
+var i=0;
+function playpause()
+{
+if(song.paused)
+{
+song.play();
+songbtn.classList.add("fa-pause");
+songbtn.classList.remove("fa-play");
+}
+else
+{
+song.pause();
+songbtn.classList.add("fa-play");
+songbtn.classList.remove("fa-pause");
+}
+
+
+}
+
+
+function ne(){
+song.src=songs[i];
+i++;
+song.play();
+songbtn.classList.add("fa-pause");
+songbtn.classList.remove("fa-play");
+if(i==3)
+{
+i=0;
+
+}
+
+
+
+}
+    </script>
+   <script src="js/bootstrap.bundle.js"></script> 
+</body>
+</html>
